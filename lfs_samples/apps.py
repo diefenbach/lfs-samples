@@ -14,11 +14,13 @@ class LfsSamplesConfig(AppConfig):
         """Register the product tab."""
         from lfs.manage.products.tabs import ProductTab, register_product_tab
 
+        from .views import ProductSamplesView
+
         register_product_tab(
             ProductTab(
                 key="samples",
                 label=_("Samples"),
-                url_name="lfs_manage_product_samples",
+                view=ProductSamplesView.as_view(),
                 template="manage/products/tabs/_samples.html",
             )
         )
