@@ -1,0 +1,16 @@
+HISTORY
+=======
+
+1.2 (2026-12-06)
+================
+
+Upgrading
+
+* Requires django-lfs 1.7.
+* The management URL ``product/<id>/samples/`` (``lfs_manage_product_samples``) is gone: django-lfs serves the
+  samples tab under ``manage/product/<id>/tabs/samples/`` with the management's permission check.
+
+Changed
+
+* The samples tab is registered with its view (``ProductTab(view=...)``) instead of a URL name, which django-lfs 1.7
+  deprecates.
