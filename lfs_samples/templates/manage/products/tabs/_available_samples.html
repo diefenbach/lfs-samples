@@ -2,7 +2,7 @@
 
 <!-- Available Samples Form -->
 <form id="add-samples-form"
-      hx-post="{% url 'lfs_manage_product_samples' product.id %}"
+      hx-post="{% url 'lfs_manage_product_tab' product.id 'samples' %}"
       hx-target="#samples-tables"
       hx-select="#samples-tables"
       hx-swap="outerHTML">
@@ -22,7 +22,8 @@
                 </h2>
                 <!-- Pagination -->
                 {% if available_page and available_page.has_other_pages %}
-                    {% include 'manage/snippets/pagination.html' with page_obj=available_page url_name='lfs_manage_product_samples' url_params=product.id page_info_position='beside' %}
+                    {% url 'lfs_manage_product_tab' product.id 'samples' as samples_url %}
+                    {% include 'manage/snippets/pagination.html' with page_obj=available_page url=samples_url page_info_position='beside' %}
                 {% endif %}
             </div>
         </div>

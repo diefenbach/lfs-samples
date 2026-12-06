@@ -2,7 +2,7 @@
 
 <!-- Assigned Samples Form -->
 <form id="remove-samples-form"
-      hx-post="{% url 'lfs_manage_product_samples' product.id %}"
+      hx-post="{% url 'lfs_manage_product_tab' product.id 'samples' %}"
       hx-target="#samples-tables"
       hx-select="#samples-tables"
       hx-swap="outerHTML">

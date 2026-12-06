@@ -19,7 +19,7 @@ its own price, stock and delivery settings. To give samples away for free, give 
 
 ## Requirements
 
-- django-lfs >= 1.0, < 2 (which requires Django >= 5.2, < 6)
+- django-lfs >= 1.7, < 2 (which requires Django >= 5.2, < 6)
 - Python >= 3.12
 
 ## Installation
@@ -39,25 +39,10 @@ its own price, stock and delivery settings. To give samples away for free, give 
    ]
    ```
 
-3. Include its URLs in your project's `urls.py`. **This step is required:** the app registers the Samples tab as
-   soon as it is installed, and without these URLs every product page in the management interface fails with
-   `NoReverseMatch` for `lfs_manage_product_samples`.
+   The Samples tab needs no URLs of its own: django-lfs serves it under `manage/product/<id>/tabs/samples/`, with
+   the management interface's permission check.
 
-   ```python
-   from django.urls import include, path
-
-   urlpatterns = [
-       # ...
-       path("manage/", include("lfs.manage.urls")),
-       path("manage/samples/", include("lfs_samples.urls")),
-   ]
-   ```
-
-   The templates build all links with `{% url %}`, so any prefix works. `manage/samples/` is recommended: all
-   views of the app belong to the management interface (they require the `core.manage_shop` permission), so they
-   share its `manage/` prefix.
-
-4. Create the tables:
+3. Create the tables:
 
    ```sh
    python manage.py migrate lfs_samples
