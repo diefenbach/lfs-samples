@@ -19,7 +19,7 @@ its own price, stock and delivery settings. To give samples away for free, give 
 
 ## Requirements
 
-- django-lfs >= 1.0, < 2 (which requires Django >= 5.2, < 6)
+- django-lfs >= 1.7, < 2 (which requires Django >= 5.2, < 6)
 - Python >= 3.12
 
 ## Installation
