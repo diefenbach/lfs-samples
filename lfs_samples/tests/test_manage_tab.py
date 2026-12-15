@@ -5,6 +5,7 @@ import pytest
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.urls import reverse
+from django.utils import translation
 
 from lfs.catalog.models import Product
 from lfs_samples.models import IsSample, ProductSamplesRelation
@@ -75,3 +76,26 @@ def test_a_user_without_the_right_to_manage_the_shop_cannot_add_samples(client, 
 
     assert response.status_code == 403
     assert not ProductSamplesRelation.objects.exists()
+
+
+def test_the_tab_shows_its_texts_in_german(admin_client):
+    """django-lfs translates its management strings only with the context "manage", so the add-on's own catalog must
+    carry every text of the tab."""
+    product = make_product()
+
+    with translation.override("de"):
+        content = admin_client.get(f"/manage/product/{product.pk}/tabs/samples/").content.decode()
+
+    for text in (
+        "Alle Kategorien",
+        "Ohne Kategorie",
+        "Produkte suchen …",
+        "Es wurden keine Produkte gefunden.",
+        "Nur als Muster markierte Produkte können zugeordnet werden.",
+        "Keine Muster zugeordnet.",
+        "Wählen Sie links Produkte aus und fügen Sie sie als Muster hinzu.",
+        "Muster sind Produkte, die zu diesem Produkt als Muster angeboten werden.",
+        "Artikelnummer",
+        "Speichern",
+    ):
+        assert text in content
