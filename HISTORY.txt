@@ -1,6 +1,17 @@
 HISTORY
 =======
 
+Unreleased
+==========
+
+Fixed
+
+* The samples tab shows all its texts in German again. django-lfs 1.18.6 translates its management strings only with
+  the context "manage", so "All categories" and "No products found." came out in English; the add-on now translates
+  every text of the tab itself, including some that were never translated ("Without category", the hints for empty
+  lists, the help text of the selected samples). The save buttons say "Speichern" instead of Django admin's
+  "Sichern".
+
 1.2 (2026-12-06)
 ================
 

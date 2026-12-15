@@ -66,3 +66,50 @@ msgstr "Muster wurden entfernt."
 #: views.py:241 views.py:268
 msgid "Sample has been updated."
 msgstr "Muster wurde aktualisiert."
+
+#: models.py:11 models.py:23 models.py:32
+msgid "Product"
+msgstr "Produkt"
+
+#: templates/manage/products/tabs/_samples.html:19
+#: templates/manage/products/tabs/_samples.html:38
+msgctxt "manage"
+msgid "Save"
+msgstr "Speichern"
+
+#: templates/manage/products/tabs/_samples.html:51
+msgid "Search products..."
+msgstr "Produkte suchen …"
+
+#: templates/manage/products/tabs/_samples.html:70
+msgid "All categories"
+msgstr "Alle Kategorien"
+
+#: templates/manage/products/tabs/_samples.html:71
+msgid "Without category"
+msgstr "Ohne Kategorie"
+
+#: templates/manage/products/tabs/_available_samples.html:40
+#: templates/manage/products/tabs/_assigned_samples.html:39
+msgid "SKU"
+msgstr "Artikelnummer"
+
+#: templates/manage/products/tabs/_available_samples.html:75
+msgid "No products found."
+msgstr "Es wurden keine Produkte gefunden."
+
+#: templates/manage/products/tabs/_available_samples.html:76
+msgid "Only products marked as sample can be assigned."
+msgstr "Nur als Muster markierte Produkte können zugeordnet werden."
+
+#: templates/manage/products/tabs/_assigned_samples.html:25
+msgid "Samples are products that are offered as samples for this product."
+msgstr "Muster sind Produkte, die zu diesem Produkt als Muster angeboten werden."
+
+#: templates/manage/products/tabs/_assigned_samples.html:74
+msgid "No samples assigned."
+msgstr "Keine Muster zugeordnet."
+
+#: templates/manage/products/tabs/_assigned_samples.html:75
+msgid "Select products from the left panel and add them as samples."
+msgstr "Wählen Sie links Produkte aus und fügen Sie sie als Muster hinzu."
