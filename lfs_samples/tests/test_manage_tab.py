@@ -99,3 +99,22 @@ def test_the_tab_shows_its_texts_in_german(admin_client):
         "Speichern",
     ):
         assert text in content
+
+
+def test_the_update_button_of_the_legacy_page_is_german():
+    """django-lfs 1.19.0 translates "Update" only with the context "manage". The legacy page that shows the button
+    (lfs_samples/samples.html) no longer renders, so the test asks the runtime catalogs directly."""
+    with translation.override("de"):
+        assert translation.gettext("Update") == "Aktualisieren"
+
+
+def test_the_page_links_of_the_legacy_inline_list_are_german(admin_client):
+    product = make_product()
+
+    with translation.override("de"):
+        response = admin_client.get(f"/samples/samples-inline/{product.pk}")
+    content = response.json()["html"][0][1]
+
+    for text in ("Erste Seite", "Vorherige Seite", "Letzte Seite"):
+        assert f"alt='{text}'" in content
+    assert "1 von 1" in content

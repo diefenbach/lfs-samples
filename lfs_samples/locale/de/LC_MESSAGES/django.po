@@ -113,3 +113,27 @@ msgstr "Keine Muster zugeordnet."
 #: templates/manage/products/tabs/_assigned_samples.html:75
 msgid "Select products from the left panel and add them as samples."
 msgstr "Wählen Sie links Produkte aus und fügen Sie sie als Muster hinzu."
+
+#: templates/lfs_samples/samples.html:17
+#: templates/lfs_samples/samples.html:33
+msgid "Update"
+msgstr "Aktualisieren"
+
+#: templates/lfs_samples/samples_inline.html:7
+#: templates/lfs_samples/samples_inline.html:11
+msgid "First"
+msgstr "Erste Seite"
+
+#: templates/lfs_samples/samples_inline.html:9
+#: templates/lfs_samples/samples_inline.html:12
+msgid "Previous"
+msgstr "Vorherige Seite"
+
+#: templates/lfs_samples/samples_inline.html:15
+msgid "of"
+msgstr "von"
+
+#: templates/lfs_samples/samples_inline.html:21
+#: templates/lfs_samples/samples_inline.html:24
+msgid "Last"
+msgstr "Letzte Seite"
