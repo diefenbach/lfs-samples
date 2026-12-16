@@ -236,3 +236,25 @@ def test_a_user_without_the_right_to_manage_the_shop_cannot_save_samples(client,
     assert response.status_code == 403
     assert not ProductSamplesRelation.objects.exists()
 
+
+def test_the_tab_shows_its_texts_in_german(admin_client):
+    """django-lfs translates its management strings only with the context "manage", so the add-on's own catalog must
+    carry every text of its own in the tab."""
+    parent = make_product("Parent", sub_type=PRODUCT_WITH_VARIANTS)
+    variant = make_product("Variant", sub_type=VARIANT, parent=parent)
+
+    with translation.override("de"):
+        content = admin_client.get(tab_url(variant)).content.decode()
+        saved = save(admin_client, variant, [])
+        message = admin_client.get(saved["Location"]).content.decode()
+
+    for text in (
+        "Ist Muster",
+        "Dieses Produkt wird anderen Produkten als Muster angeboten.",
+        "Muster aktiv",
+        "Die Variante hat eigene Muster statt der ihres Elternprodukts.",
+        "Muster sind Produkte, die zu diesem Produkt als Muster angeboten werden.",
+    ):
+        assert text in content
+    assert "Muster wurden gespeichert." in message
+
