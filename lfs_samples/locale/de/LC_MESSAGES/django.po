@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps.py:11 apps.py:22 templates/lfs_samples/samples.html:5 views.py:349
+#: apps.py:11 apps.py:22 views.py:101
 msgid "Samples"
 msgstr "Muster"
 
@@ -29,101 +29,27 @@ msgstr "Produkt"
 msgid "Sample"
 msgstr "Muster"
 
-#: templates/lfs_samples/samples.html:14
 #: templates/manage/products/tabs/_samples.html:20
 msgid "Is sample"
 msgstr "Ist Muster"
-
-#: templates/lfs_samples/samples.html:17 templates/lfs_samples/samples.html:33
-#: tests/test_manage_tab.py:266
-msgid "Update"
-msgstr "Aktualisieren"
-
-#: templates/lfs_samples/samples.html:30
-#: templates/manage/products/tabs/_samples.html:33
-msgid "Active samples"
-msgstr "Muster aktiv"
-
-#: templates/lfs_samples/samples_inline.html:7
-#: templates/lfs_samples/samples_inline.html:11
-msgid "First"
-msgstr "Erste Seite"
-
-#: templates/lfs_samples/samples_inline.html:9
-#: templates/lfs_samples/samples_inline.html:12
-msgid "Previous"
-msgstr "Vorherige Seite"
-
-#: templates/lfs_samples/samples_inline.html:15
-msgid "of"
-msgstr "von"
-
-#: templates/lfs_samples/samples_inline.html:19
-#: templates/lfs_samples/samples_inline.html:23
-msgid "Next"
-msgstr ""
-
-#: templates/lfs_samples/samples_inline.html:21
-#: templates/lfs_samples/samples_inline.html:24
-msgid "Last"
-msgstr "Letzte Seite"
-
-#: templates/lfs_samples/samples_inline.html:30
-msgid "Selectable Samples"
-msgstr "Auswählbare Muster"
-
-#: templates/lfs_samples/samples_inline.html:44
-#: templates/lfs_samples/samples_inline.html:107
-msgid "Name"
-msgstr ""
-
-#: templates/lfs_samples/samples_inline.html:47
-#: templates/lfs_samples/samples_inline.html:110
-msgid "SKU"
-msgstr "Artikelnummer"
-
-#: templates/lfs_samples/samples_inline.html:50
-#: templates/lfs_samples/samples_inline.html:113
-msgid "Active"
-msgstr "Muster aktiv"
-
-#: templates/lfs_samples/samples_inline.html:89
-msgid "Add to samples"
-msgstr "Zu Muster hinzufügen"
-
-#: templates/lfs_samples/samples_inline.html:94
-msgid "Selected Samples"
-msgstr "Ausgewählte Muster"
-
-#: templates/lfs_samples/samples_inline.html:153
-msgid "Remove from samples"
-msgstr "Von Muster entfernen"
 
 #: templates/manage/products/tabs/_samples.html:21
 msgid "This product is offered as a sample for other products."
 msgstr "Dieses Produkt wird anderen Produkten als Muster angeboten."
 
+#: templates/manage/products/tabs/_samples.html:33
+msgid "Active samples"
+msgstr "Muster aktiv"
+
 #: templates/manage/products/tabs/_samples.html:34
 msgid "The variant has its own samples instead of its parent's."
 msgstr "Die Variante hat eigene Muster statt der ihres Elternprodukts."
 
-#: views.py:201
-msgid "Samples have been added."
-msgstr "Muster wurden hinzugefügt."
-
-#: views.py:224
-msgid "Samples have been removed."
-msgstr "Muster wurden entfernt."
-
-#: views.py:247 views.py:270
-msgid "Sample has been updated."
-msgstr "Muster wurde aktualisiert."
-
-#: views.py:321
+#: views.py:73
 msgid "Samples have been saved."
 msgstr "Muster wurden gespeichert."
 
-#: views.py:351
+#: views.py:103
 msgid "Samples are products that are offered as samples for this product."
 msgstr ""
 "Muster sind Produkte, die zu diesem Produkt als Muster angeboten werden."

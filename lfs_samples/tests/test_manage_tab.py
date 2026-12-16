@@ -258,3 +258,22 @@ def test_the_tab_shows_its_texts_in_german(admin_client):
         assert text in content
     assert "Muster wurden gespeichert." in message
 
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "samples-tab/{id}",
+        "samples/{id}",
+        "samples-inline/{id}",
+        "add-samples/{id}",
+        "remove-samples/{id}",
+        "update-samples-state/{id}",
+        "update-is-samples/{id}",
+    ],
+)
+def test_the_urls_of_the_legacy_samples_page_are_gone(admin_client, path):
+    """The legacy page no longer rendered; the tab under /manage/ replaces it and its update views."""
+    product = make_product()
+
+    assert admin_client.get("/samples/" + path.format(id=product.pk)).status_code == 404
+    assert admin_client.post("/samples/" + path.format(id=product.pk)).status_code == 404
