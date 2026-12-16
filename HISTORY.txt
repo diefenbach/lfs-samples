@@ -1,6 +1,15 @@
 HISTORY
 =======
 
+1.2.2 (unreleased)
+==================
+
+Fixed
+
+* The "Update" buttons of the legacy samples page are German again ("Aktualisieren") with django-lfs 1.19.0, which
+  translates the text only in the context "manage". The page links of its sample list ("First", "Previous", "of",
+  "Last") are translated for the first time.
+
 1.2.1 (2026-12-16)
 ==================
 
