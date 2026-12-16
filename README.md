@@ -52,13 +52,19 @@ its own price, stock and delivery settings. To give samples away for free, give 
 
 Open a product in the management interface and select the **Samples** tab.
 
+The tab works like the **Accessories** tab of a product:
+
 - **Is sample**: marks the product as a sample. Only products marked this way can be assigned to other products.
-  A sample has no samples of its own, so the rest of the tab is hidden for it.
-- **Active samples** (variants only): when checked, the variant uses the samples assigned to it. When unchecked,
-  the variant uses the samples of its parent product.
-- **Selectable Samples / Selected Samples**: the left list shows the products marked as samples that are not yet
-  assigned (searchable by name or SKU, filterable by category); select some and add them to the product. The right
-  list shows the samples assigned to the product; select some and remove them.
+  A sample has no samples of its own, so the lists are hidden for it.
+- **Active samples** (variants only): when on, the variant uses the samples assigned to it. When off, the variant
+  uses the samples of its parent product.
+- **Products / Samples**: the left list offers the products marked as samples that are not yet assigned; search
+  them by name or SKU, filter them by category and whether they are active, and scroll to load more. The right list
+  shows the samples assigned to the product. Drag products from one list to the other (click, Ctrl/Cmd+click or
+  Shift+click to select several).
+
+Nothing is stored until you click **Save** in the bar at the bottom; it saves both switches and the assigned samples
+together.
 
 ## Showing samples in the shop
 

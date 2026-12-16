@@ -1,6 +1,34 @@
 HISTORY
 =======
 
+1.3.0 (unreleased)
+==================
+
+Upgrading
+
+* Requires django-lfs 1.19.
+* The legacy samples page and its URLs are gone: ``samples-tab/<id>`` (``lfs_manage_samples_tab``),
+  ``samples/<id>``, ``samples-inline/<id>``, ``add-samples/<id>``, ``remove-samples/<id>``,
+  ``update-samples-state/<id>`` and ``update-is-samples/<id>`` (``lfs_manage_samples``,
+  ``lfs_manage_samples_inline``, ``lfs_manage_add_samples``, ``lfs_manage_remove_samples``,
+  ``lfs_manage_update_samples_state``, ``lfs_manage_update_is_sample``). The page no longer rendered with
+  django-lfs 1.19 and nothing linked to it; the samples tab under ``manage/product/<id>/tabs/samples/`` replaces it.
+  ``lfs_samples.urls`` is empty now: remove ``include("lfs_samples.urls")`` from the project's URLs.
+
+Changed
+
+* The samples tab works and looks like the accessories tab of django-lfs: the products marked as sample are offered
+  on the left (search, category and active filter) and load while they are scrolled, instead of page by page with
+  page links; the assigned samples are on the right. Samples are moved between the lists by drag and drop and saved
+  with the save bar, together with the switches "Is sample" and "Active samples", which now stand above the lists as
+  the product's own settings with a short help text. Saving refuses products that are not marked as sample, unknown
+  or repeated ids and the product itself, and stores nothing then.
+
+Removed
+
+* The legacy samples page (templates ``lfs_samples/samples.html`` and ``lfs_samples/samples_inline.html``) with its
+  views and its German texts.
+
 1.2.2 (2026-12-16)
 ==================
 
