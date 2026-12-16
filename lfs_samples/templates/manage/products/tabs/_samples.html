@@ -1,103 +1,66 @@
 {% load i18n static %}
-
+{% comment %}
+The samples tab (ProductSamplesView), built like django-lfs' accessories tab: the products marked as sample offered
+on the left, the assigned samples on the right, moved by drag and drop (product-lists.js) and saved at once with the
+save pill, together with the switches "Is sample" and, for a variant, "Active samples". A product that is a sample
+itself has no samples, so it shows only the switches.
+{% endcomment %}
 <div class="tab-pane fade show active" id="samples-content" role="tabpanel" aria-labelledby="samples-tab">
-    <div class="d-flex align-items-center gap-3 mb-4 flex-wrap">
-        <!-- Is sample toggle -->
-        <form method="post"
-              class="d-flex align-items-center gap-2 mb-0"
-              hx-post="{% url 'lfs_manage_product_tab' product.id 'samples' %}"
-              hx-target="#samples-content"
-              hx-select="#samples-content"
-              hx-swap="outerHTML">
-            {% csrf_token %}
-            <input type="hidden" name="action" value="update_is_sample">
-            <div class="form-check mb-0">
-                <input class="form-check-input" type="checkbox" id="isSample" name="is_sample" {% if is_sample %}checked{% endif %}>
-                <label class="form-check-label" for="isSample">{% trans "Is sample" %}</label>
-            </div>
-            <button type="submit" class="btn btn-sm btn-outline-primary">
-                <i class="bi bi-check-lg me-1"></i> {% trans 'Save' context 'manage' %}
-            </button>
-        </form>
-
+    <!-- The product's own settings, not filters of the lists below; saved with the save pill. -->
+    <div class="d-flex flex-wrap gap-4 mb-3 pb-3 border-bottom">
+        <div class="form-check form-switch mb-0">
+            <input type="checkbox"
+                   id="is-sample"
+                   class="form-check-input"
+                   role="switch"
+                   name="is_sample"
+                   form="product-list-form"
+                   aria-describedby="is-sample-help"
+                   {% if is_sample %}checked{% endif %}>
+            <label class="form-check-label" for="is-sample">{% trans "Is sample" %}</label>
+            <div id="is-sample-help" class="form-text mt-0">{% trans "This product is offered as a sample for other products." %}</div>
+        </div>
         {% if not is_sample and product.is_variant %}
-            <!-- Active samples toggle (variants only) -->
-            <form method="post"
-                  class="d-flex align-items-center gap-2 mb-0"
-                  hx-post="{% url 'lfs_manage_product_tab' product.id 'samples' %}"
-                  hx-target="#samples-content"
-                  hx-select="#samples-content"
-                  hx-swap="outerHTML">
-                {% csrf_token %}
-                <input type="hidden" name="action" value="update_samples_state">
-                <div class="form-check mb-0">
-                    <input class="form-check-input" type="checkbox" id="activeSamples" name="samples_activity_state" {% if has_active_samples %}checked{% endif %}>
-                    <label class="form-check-label" for="activeSamples">{% trans "Active samples" %}</label>
-                </div>
-                <button type="submit" class="btn btn-sm btn-outline-primary">
-                    <i class="bi bi-check-lg me-1"></i> {% trans 'Save' context 'manage' %}
-                </button>
-            </form>
+            <div class="form-check form-switch mb-0">
+                <input type="checkbox"
+                       id="active-samples"
+                       class="form-check-input"
+                       role="switch"
+                       name="samples_activity_state"
+                       form="product-list-form"
+                       aria-describedby="active-samples-help"
+                       {% if has_active_samples %}checked{% endif %}>
+                <label class="form-check-label" for="active-samples">{% trans "Active samples" %}</label>
+                <div id="active-samples-help" class="form-text mt-0">{% trans "The variant has its own samples instead of its parent's." %}</div>
+            </div>
         {% endif %}
     </div>
 
     {% if not is_sample %}
-        <div class="d-flex align-items-center gap-2 mb-4">
-            <!-- Filter Controls -->
-            <div class="input-group">
-                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-                <input type="text"
-                       class="form-control"
-                       placeholder="{% trans 'Search products...' %}"
-                       name="filter"
-                       value="{{ filter }}"
-                       hx-get="{% url 'lfs_manage_product_tab' product.id 'samples' %}"
-                       hx-target="#samples-tables"
-                       hx-select="#samples-tables"
-                       hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
-                       hx-include="[name='amount'],[name='category_filter']"
-                       hx-push-url="true">
-            </div>
-
-            <select name="category_filter"
-                    class="form-select"
-                    style="width: 220px;"
-                    hx-get="{% url 'lfs_manage_product_tab' product.id 'samples' %}"
-                    hx-target="#samples-tables"
-                    hx-select="#samples-tables"
-                    hx-include="[name='filter'],[name='amount']"
-                    hx-push-url="true">
-                <option value="" {% if not category_filter %}selected{% endif %}>{% trans "All categories" %}</option>
-                <option value="None" {% if category_filter == "None" %}selected{% endif %}>{% trans "Without category" %}</option>
-                {% for category in categories %}
-                    <option value="{{ category.id }}" {% if category_filter == category.id|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>
-                {% endfor %}
-            </select>
-
-            <select name="amount"
-                    class="form-select"
-                    style="width: 120px;"
-                    hx-get="{% url 'lfs_manage_product_tab' product.id 'samples' %}"
-                    hx-target="#samples-tables"
-                    hx-select="#samples-tables"
-                    hx-include="[name='filter'],[name='category_filter']"
-                    hx-push-url="true">
-                {% for n in page_sizes %}
-                    <option value="{{ n }}" {% if amount == n %}selected{% endif %}>{{ n }}</option>
-                {% endfor %}
-            </select>
-        </div>
-
-        <div id="samples-tables" class="row g-4">
-            <!-- Selectable Samples (Left Column) -->
-            <div class="col-md-6">
-                {% include 'manage/products/tabs/_available_samples.html' %}
-            </div>
-
-            <!-- Assigned Samples (Right Column) -->
-            <div class="col-md-6">
-                {% include 'manage/products/tabs/_assigned_samples.html' %}
+        <div class="row mb-2 align-items-center">
+            <div class="col-6">
+                {% include "manage/snippets/product_list_filters.html" %}
             </div>
         </div>
     {% endif %}
+
+    <form id="product-list-form"
+          method="post"
+          action="{{ request.path }}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
+          data-product-lists>
+        {% csrf_token %}
+        {% if not is_sample %}
+            <input type="hidden" name="samples_listed" value="1">
+            <div class="row">
+                <div class="col-6">
+                    {% include "manage/snippets/product_list_offered.html" %}
+                </div>
+                <div class="col-6">
+                    {% include "manage/snippets/product_list_picked.html" %}
+                </div>
+            </div>
+        {% endif %}
+        {% include "manage/snippets/save_pill.html" %}
+    </form>
 </div>
+<script src="{% static 'lfs/manage/js/product-lists.js' %}"></script>

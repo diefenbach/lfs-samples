@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-01-07 11:41+0100\n"
+"POT-Creation-Date: 2026-12-16 11:42-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,123 +17,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: models.py:28
-msgid "Sample"
-msgstr "Muster"
-
-#: templates/lfs_samples/samples.html:5
+#: apps.py:11 apps.py:22 views.py:101
 msgid "Samples"
 msgstr "Muster"
-
-#: templates/lfs_samples/samples.html:14
-#| msgid "Sample"
-msgid "Is sample"
-msgstr "Ist Muster"
-
-#: templates/lfs_samples/samples.html:30
-msgid "Active samples"
-msgstr "Muster aktiv"
-
-#: templates/lfs_samples/samples_inline.html:33
-msgid "Selectable Samples"
-msgstr "Auswählbare Muster"
-
-#: templates/lfs_samples/samples_inline.html:53
-#: templates/lfs_samples/samples_inline.html:116
-msgid "Active"
-msgstr "Muster aktiv"
-
-#: templates/lfs_samples/samples_inline.html:92
-msgid "Add to samples"
-msgstr "Zu Muster hinzufügen"
-
-#: templates/lfs_samples/samples_inline.html:97
-msgid "Selected Samples"
-msgstr "Ausgewählte Muster"
-
-#: templates/lfs_samples/samples_inline.html:156
-msgid "Remove from samples"
-msgstr "Von Muster entfernen"
-
-#: views.py:187
-msgid "Samples have been added."
-msgstr "Muster wurden hinzugefügt."
-
-#: views.py:214
-msgid "Samples have been removed."
-msgstr "Muster wurden entfernt."
-
-#: views.py:241 views.py:268
-msgid "Sample has been updated."
-msgstr "Muster wurde aktualisiert."
 
 #: models.py:11 models.py:23 models.py:32
 msgid "Product"
 msgstr "Produkt"
 
-#: templates/manage/products/tabs/_samples.html:19
-#: templates/manage/products/tabs/_samples.html:38
-msgctxt "manage"
-msgid "Save"
-msgstr "Speichern"
+#: models.py:33
+msgid "Sample"
+msgstr "Muster"
 
-#: templates/manage/products/tabs/_samples.html:51
-msgid "Search products..."
-msgstr "Produkte suchen …"
+#: templates/manage/products/tabs/_samples.html:20
+msgid "Is sample"
+msgstr "Ist Muster"
 
-#: templates/manage/products/tabs/_samples.html:70
-msgid "All categories"
-msgstr "Alle Kategorien"
+#: templates/manage/products/tabs/_samples.html:21
+msgid "This product is offered as a sample for other products."
+msgstr "Dieses Produkt wird anderen Produkten als Muster angeboten."
 
-#: templates/manage/products/tabs/_samples.html:71
-msgid "Without category"
-msgstr "Ohne Kategorie"
+#: templates/manage/products/tabs/_samples.html:33
+msgid "Active samples"
+msgstr "Muster aktiv"
 
-#: templates/manage/products/tabs/_available_samples.html:40
-#: templates/manage/products/tabs/_assigned_samples.html:39
-msgid "SKU"
-msgstr "Artikelnummer"
+#: templates/manage/products/tabs/_samples.html:34
+msgid "The variant has its own samples instead of its parent's."
+msgstr "Die Variante hat eigene Muster statt der ihres Elternprodukts."
 
-#: templates/manage/products/tabs/_available_samples.html:75
-msgid "No products found."
-msgstr "Es wurden keine Produkte gefunden."
+#: views.py:73
+msgid "Samples have been saved."
+msgstr "Muster wurden gespeichert."
 
-#: templates/manage/products/tabs/_available_samples.html:76
-msgid "Only products marked as sample can be assigned."
-msgstr "Nur als Muster markierte Produkte können zugeordnet werden."
-
-#: templates/manage/products/tabs/_assigned_samples.html:25
+#: views.py:103
 msgid "Samples are products that are offered as samples for this product."
-msgstr "Muster sind Produkte, die zu diesem Produkt als Muster angeboten werden."
-
-#: templates/manage/products/tabs/_assigned_samples.html:74
-msgid "No samples assigned."
-msgstr "Keine Muster zugeordnet."
-
-#: templates/manage/products/tabs/_assigned_samples.html:75
-msgid "Select products from the left panel and add them as samples."
-msgstr "Wählen Sie links Produkte aus und fügen Sie sie als Muster hinzu."
-
-#: templates/lfs_samples/samples.html:17
-#: templates/lfs_samples/samples.html:33
-msgid "Update"
-msgstr "Aktualisieren"
-
-#: templates/lfs_samples/samples_inline.html:7
-#: templates/lfs_samples/samples_inline.html:11
-msgid "First"
-msgstr "Erste Seite"
-
-#: templates/lfs_samples/samples_inline.html:9
-#: templates/lfs_samples/samples_inline.html:12
-msgid "Previous"
-msgstr "Vorherige Seite"
-
-#: templates/lfs_samples/samples_inline.html:15
-msgid "of"
-msgstr "von"
-
-#: templates/lfs_samples/samples_inline.html:21
-#: templates/lfs_samples/samples_inline.html:24
-msgid "Last"
-msgstr "Letzte Seite"
+msgstr ""
+"Muster sind Produkte, die zu diesem Produkt als Muster angeboten werden."
