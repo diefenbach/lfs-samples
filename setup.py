@@ -1,7 +1,7 @@
 from setuptools import setup, find_packages
 import os
 
-version = "1.3.0"
+version = "1.3.1"
 
 here = os.path.abspath(os.path.dirname(__file__))
 README = open(os.path.join(here, "README.md"), encoding="utf-8").read()
@@ -31,6 +31,6 @@ setup(
     dependency_links=[],
     python_requires=">=3.12",
     install_requires=[
-        "django-lfs>=1.19,<2",
+        "django-lfs>=1.19,<3",
     ],
 )
